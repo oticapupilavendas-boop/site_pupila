@@ -117,7 +117,7 @@ summary::-webkit-details-marker { display: none; }
 .hero-sunglasses-stage { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
 .hero-sunglasses-poster, .hero-sunglasses-stage model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-sunglasses-poster, .hero-sunglasses-stage model-viewer { transform: scale(1.08); }
-.hero-sunglasses-poster { background: center / 155% auto no-repeat url('./models/tommy-hilfiger-th2185s-poster.png'); }
+.hero-sunglasses-poster { background: center / 155% auto no-repeat url('./models/tommy-hilfiger-th2185s-navy-poster.png'); }
 .hero-sunglasses-stage model-viewer { opacity: 0; pointer-events: none; touch-action: pan-y; --poster-color: transparent; --progress-bar-color: var(--navy); transition: opacity .35s ease; }
 .hero-sunglasses-stage.is-ready model-viewer { opacity: 1; }
 .hero-sunglasses-stage.is-ready .hero-sunglasses-poster { visibility: hidden; }

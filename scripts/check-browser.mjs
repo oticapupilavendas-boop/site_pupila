@@ -94,7 +94,7 @@ try {
   await page.setViewportSize({width:375,height:900});
   const mobile3dRequests=[];
   page.on('request', request => {
-    if (/\.glb(?:\?|$)|\.hdr(?:\?|$)|model-viewer\.min\.js|th2185s-poster\.png/.test(request.url())) mobile3dRequests.push(request.url());
+    if (/\.glb(?:\?|$)|\.hdr(?:\?|$)|model-viewer\.min\.js|th2185s-navy-poster\.png/.test(request.url())) mobile3dRequests.push(request.url());
   });
   await page.goto(base);
   assert.equal(await page.locator('.hero-sunglasses-stage').isVisible(),false,'3D visível no mobile');
