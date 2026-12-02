@@ -4,7 +4,6 @@
   const desktop = matchMedia('(min-width: 651px) and (hover: hover) and (pointer: fine)');
   if (!stage || !desktop.matches) return;
 
-  const poster = stage.querySelector('img');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const probe = document.createElement('canvas');
   const gl = probe.getContext('webgl2');
@@ -14,7 +13,7 @@
   const root = document.body.dataset.root || './';
   const viewer = document.createElement('model-viewer');
   const attributes = {
-    src: `${root}assets/models/timberland-solar.glb?v=3`,
+    src: `${root}assets/models/tommy-hilfiger-th2185s.glb?v=2`,
     'environment-image': `${root}assets/models/pupila-studio-centered.hdr`,
     'camera-orbit': '0deg 90deg auto',
     'field-of-view': '28deg',
@@ -110,7 +109,6 @@
   viewer.addEventListener('load', () => {
     if (failed) return;
     clearTimeout(timeoutId);
-    poster.setAttribute('aria-hidden', 'true');
     stage.classList.add('is-ready');
     resetOrbit();
   }, { once: true });

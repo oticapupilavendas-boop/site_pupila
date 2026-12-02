@@ -92,7 +92,15 @@ try {
     console.log(`✓ Layout de ${routes.length} páginas em ${width}px`);
   }
   await page.setViewportSize({width:375,height:900});
+  const mobile3dRequests=[];
+  page.on('request', request => {
+    if (/\.glb(?:\?|$)|\.hdr(?:\?|$)|model-viewer\.min\.js|th2185s-navy-poster\.png/.test(request.url())) mobile3dRequests.push(request.url());
+  });
   await page.goto(base);
+  assert.equal(await page.locator('.hero-sunglasses-stage').isVisible(),false,'3D visível no mobile');
+  assert.equal(await page.locator('.hero-photo-mobile').isVisible(),true,'foto da loja ausente no mobile');
+  assert.equal(await page.locator('model-viewer').count(),0,'visualizador 3D criado no mobile');
+  assert.deepEqual(mobile3dRequests,[],'recursos 3D carregados no mobile');
   await page.locator('.menu-toggle').click();
   assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'),'true');
   const homeLink = page.locator('#main-nav').getByRole('link', { name: 'Início', exact: true });

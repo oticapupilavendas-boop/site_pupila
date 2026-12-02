@@ -539,8 +539,8 @@ ${autoplay ? `<button class="motion-control" type="button" data-motion-toggle ar
 </div>
       <figure class="hero-photo">
 <img class="hero-photo-mobile" src="assets/image-04.webp" width="1152" height="1536" alt="Expositor de óculos e espaço de atendimento da Ótica Pupila" fetchpriority="high" decoding="async">
-<div class="hero-sunglasses-stage" data-sunglasses role="img" aria-label="Óculos solares pretos com lentes cinza-escuras">
-<img class="hero-sunglasses-poster" src="assets/models/timberland-solar-poster.png?v=2" width="1080" height="720" alt="" fetchpriority="high" decoding="async">
+<div class="hero-sunglasses-stage" data-sunglasses role="img" aria-label="Óculos solares Tommy Hilfiger TH2185S">
+<div class="hero-sunglasses-poster" aria-hidden="true"></div>
 </div>
 <figcaption>
 <div>
