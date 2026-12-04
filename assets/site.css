@@ -15,6 +15,7 @@
 
 /* The Pupila palette, type scale and spacing are shared by every page. */
 :root {
+  color-scheme: light;
   --navy: #123442;
   --red: #b53640;
   --whatsapp: #25d366;

@@ -41,6 +41,7 @@ const descriptions = {
   'lentes/contato/index.html': 'Conheça as linhas de lentes de contato na Ótica Pupila em Joinville. Consulte opções com receita médica; consultas e adaptação fora da loja.',
   '404.html': 'Encontre as páginas e os canais de atendimento da Ótica Pupila em Joinville.'
 };
+// Declare the light color scheme in every generated page so browsers preserve the site palette.
 const output = new Map();
 const addExternalLinkTargets = html => html.replace(/<a\b([^>]*\bhref=")(https?:\/\/[^\"]+)("[^>]*)>/gi, (match, prefix, href, suffix) => {
   const url = new URL(href.replaceAll('&amp;', '&'));
@@ -105,6 +106,7 @@ for (const [route, page] of Object.entries(pages)) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#123442">
   <meta name="description" content="${escape(description)}">
   ${noindex ? '<meta name="robots" content="noindex, follow">' : ''}
