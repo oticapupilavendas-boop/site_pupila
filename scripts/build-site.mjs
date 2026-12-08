@@ -118,7 +118,7 @@ for (const [route, page] of Object.entries(pages)) {
   ${url && route !== '404.html' ? `<link rel="canonical" href="${escape(url)}">\n  <meta property="og:url" content="${escape(url)}">` : ''}
   ${image ? `<meta property="og:image" content="${escape(image)}">\n  <meta property="og:image:width" content="${imageWidth}">\n  <meta property="og:image:height" content="${imageHeight}">\n  <meta property="og:image:alt" content="${escape(imageAlt)}">` : ''}
   <title>${escape(page.title)}</title>
-  <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${prefix}assets/favicon-pupila.png" type="image/png" sizes="96x96">
   <link rel="stylesheet" href="${prefix}assets/site.css?v=${route === 'index.html' ? '7' : '3'}">
   <link rel="preload" as="font" href="${prefix}assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
   ${route === 'index.html' ? `<link rel="preload" as="font" href="${prefix}assets/fonts/cormorant-garamond-italic-latin.woff2" type="font/woff2" crossorigin>
