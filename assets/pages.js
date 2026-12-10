@@ -480,8 +480,8 @@ ${autoplay ? `<button class="motion-control" type="button" data-motion-toggle ar
         <details class="nav-group nav-products">
 <summary>Produtos ${icon('chevron')}</summary>
 <div class="submenu">
-<div class="submenu-group"><span class="submenu-heading">Óculos</span>${categories.filter(([route]) => route.startsWith('oculos-')).map(([route, name]) => link(route, name)).join('')}</div>
-<div class="submenu-group"><span class="submenu-heading">Outros produtos</span>${categories.filter(([route]) => !route.startsWith('oculos-')).map(([route, name]) => link(route, name)).join('')}${link('lentes/contato', 'Lentes de contato')}</div>
+<div class="submenu-group" role="group" aria-labelledby="submenu-oculos-title"><span id="submenu-oculos-title" class="submenu-heading">Óculos</span>${categories.filter(([route]) => route.startsWith('oculos-')).map(([route, name]) => link(route, name)).join('')}</div>
+<div class="submenu-group" role="group" aria-labelledby="submenu-outros-title"><span id="submenu-outros-title" class="submenu-heading">Outros produtos</span>${categories.filter(([route]) => !route.startsWith('oculos-')).map(([route, name]) => link(route, name)).join('')}${link('lentes/contato', 'Lentes de contato')}</div>
 </div>
 </details>
         <details class="nav-group nav-about">
