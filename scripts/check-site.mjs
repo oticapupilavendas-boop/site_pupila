@@ -16,7 +16,7 @@ const pages = context.window.PUPILA_PAGES;
 const products = context.window.PUPILA_DATA.products;
 const config = JSON.parse(read('site-config.json'));
 const siteBasePath = config.siteUrl ? new URL(config.siteUrl).pathname.replace(/\/$/, '') : '';
-assert(Object.keys(pages).length === 34, 'quantidade inesperada de páginas');
+assert(Object.keys(pages).length === 35, 'quantidade inesperada de páginas');
 assert(products.length === 18 && new Set(products.map(product => product.brand)).size === products.length, 'o catálogo deve ter uma armação por marca no site inteiro');
 assert(['marcas/index.html', 'marcas/modelo/index.html'].every(route => !fs.existsSync(path.join(root, route)) && !Object.hasOwn(context.window.PUPILA_ROUTES, route)), 'página de marcas ainda presente');
 const productRoutes = new Set([
@@ -80,6 +80,9 @@ for (const route of Object.keys(pages)) {
         const message = url.searchParams.get('text');
         assert(url.pathname === '/554734223223' && message?.startsWith('Olá!') && message.length >= 50, `${route}: WhatsApp sem número ou contexto válido`);
         assert(attr.target === '_blank' && /\bnoopener\b/.test(attr.rel || '') && /\bnoreferrer\b/.test(attr.rel || ''), `${route}: WhatsApp deve abrir em nova aba com proteção`);
+      } else if (['https://www.instagram.com', 'https://www.facebook.com'].includes(url.origin)) {
+        assert(['/oticapupilajoinville', '/oticapupilajoinville/'].includes(url.pathname), `${route}: rede social inesperada ${attr.href}`);
+        assert(attr.target === '_blank' && /\bnoopener\b/.test(attr.rel || '') && /\bnoreferrer\b/.test(attr.rel || ''), `${route}: rede social deve abrir em nova aba com proteção`);
       } else {
         assert(url.origin === 'https://www.google.com' && url.pathname === '/maps/dir/', `${route}: destino externo inesperado ${attr.href}`);
         assert(url.searchParams.get('api') === '1' && url.searchParams.get('dir_action') === 'navigate' && /Ótica Pupila.*Abdon Batista, 59.*Joinville/.test(url.searchParams.get('destination')), `${route}: rota da loja inválida`);
