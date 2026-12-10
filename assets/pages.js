@@ -290,6 +290,13 @@ const existing = {
 <div class="button-row"><a class="button primary" ${whatsappLink(defaultMessage)}>${whatsappIcon} Falar pelo WhatsApp</a></div>
 </div>
 </div>
+<section class="contact-item" id="convenios" aria-labelledby="convenios-title">
+<div>
+<h2 id="convenios-title">Convênios</h2>
+<p>Atendemos associados do STIMEJ (metalúrgicos), sindicato do transporte de cargas, sindicato dos condutores de veículos e SITICOM.</p>
+<p>Consulte nossa equipe sobre as condições do seu convênio.</p>
+</div>
+</section>
 </div>
 <div>
 <figure class="contact-photo">
@@ -386,6 +393,7 @@ ${link(parent[0], parent[1])}<span aria-hidden="true">/</span>` : ''}
   const categories = [
     ['oculos-de-grau', 'Óculos de grau', 'Conforto para ver. Liberdade para ser.', 'glasses'],
     ['oculos-de-sol', 'Óculos de sol', 'Seu estilo sob uma nova luz.', 'sun'],
+    ['oculos-infantis', 'Óculos infantis', 'Conforto para acompanhar cada descoberta.', 'glasses'],
     ['relogios', 'Relógios', 'O seu tempo merece um detalhe a mais.', 'watch'],
     ['semijoias', 'Semijoias', 'Pequenos detalhes. Grandes significados.', 'gem'],
     ['lentes', 'Lentes para óculos', 'Tecnologia e cuidado para cada olhar.', 'lens']
@@ -471,7 +479,10 @@ ${autoplay ? `<button class="motion-control" type="button" data-motion-toggle ar
         <a href="#/index.html" class="nav-link">Início</a>
         <details class="nav-group nav-products">
 <summary>Produtos ${icon('chevron')}</summary>
-<div class="submenu">${categories.map(([route, name]) => link(route, name)).join('')}${link('lentes/contato', 'Lentes de contato')}</div>
+<div class="submenu">
+<div class="submenu-group"><span class="submenu-heading">Óculos</span>${categories.filter(([route]) => route.startsWith('oculos-')).map(([route, name]) => link(route, name)).join('')}</div>
+<div class="submenu-group"><span class="submenu-heading">Outros produtos</span>${categories.filter(([route]) => !route.startsWith('oculos-')).map(([route, name]) => link(route, name)).join('')}${link('lentes/contato', 'Lentes de contato')}</div>
+</div>
 </details>
         <details class="nav-group nav-about">
 <summary>A Pupila ${icon('chevron')}</summary>
@@ -511,6 +522,10 @@ ${autoplay ? `<button class="motion-control" type="button" data-motion-toggle ar
 <p>Rua Abdon Batista, 59<br>Centro · Joinville/SC</p>
 <a href="tel:+554734223223">(47) 3422-3223</a>
 <a class="text-link" href="${mapsDirections}">Como chegar ${icon('arrow')}</a>
+<div class="footer-social" aria-label="Redes sociais">
+<a href="https://www.instagram.com/oticapupilajoinville" aria-label="Instagram da Ótica Pupila">Instagram</a>
+<a href="https://www.facebook.com/oticapupilajoinville" aria-label="Facebook da Ótica Pupila">Facebook</a>
+</div>
 </div>
     </div>
 <div class="wrap footer-bottom">
@@ -903,6 +918,25 @@ ${jewelryItems.map(([number, name, description]) => `<li><span class="jewelry-nu
 ${availableProducts.length ? `<div class="catalog-grid">${availableProducts.map(productCard).join('')}</div>` : ''}
 </section>`;
   }
+  function childCatalog() {
+    const miraflex = products.find(product => product.slug === 'miraflex-cinza-azul');
+    const consult = message => chat('Consultar pelo WhatsApp', message);
+    return `${crumb('Óculos infantis')}<section class="page-intro wrap">
+<p class="eyebrow">NOSSA SELEÇÃO</p>
+<h1>Óculos infantis, do seu jeito.<span class="heading-location">Sua ótica em Joinville</span></h1>
+<p class="lede">Opções para acompanhar cada descoberta. Consulte a equipe sobre modelos, cores e disponibilidade.</p>
+</section>
+<section class="wrap catalog-section child-eyewear-section" aria-labelledby="child-eyewear-title">
+<div class="catalog-heading"><div><p class="eyebrow">PARA CADA MOMENTO</p><h2 id="child-eyewear-title">Grau, solar e clip-on.</h2></div><p>Escolha uma direção e converse com a equipe sobre as opções infantis.</p></div>
+<div class="categories-grid child-eyewear-formats">
+<article class="category-card"><h3>Grau</h3><p>Armações para receitas infantis, com orientação da equipe.</p><a class="text-link" href="#/oculos-de-grau/index.html">Ver seleção de grau ${icon('diagonal')}</a></article>
+<article class="category-card"><h3>Solar</h3><p>Consulte opções solares infantis com a equipe.</p>${consult('Olá! Gostaria de consultar óculos de sol infantis.')}</article>
+<article class="category-card"><h3>Clip-on</h3><p>Consulte opções infantis com clip-on com a equipe.</p>${consult('Olá! Gostaria de consultar óculos infantis com clip-on.')}</article>
+</div>
+${miraflex ? `<article class="catalog-card child-featured-product"><figure><img src="${miraflex.image}" width="${miraflex.width}" height="${miraflex.height}" alt="${miraflex.imageAlt}" loading="lazy" decoding="async"></figure><div class="catalog-card-copy"><h3>${miraflex.brand}</h3><p>${miraflex.description}</p><a class="text-link" href="#/${miraflex.route}/index.html">Ver ficha de grau ${icon('diagonal')}</a></div></article>` : ''}
+<div class="button-row catalog-contact">${chat('Consultar opções infantis', 'Olá! Gostaria de consultar opções de óculos infantis, modelos e disponibilidade.')}</div>
+</section>`;
+  }
   function productPage(product, message) {
     const model = product.modelDetail || product.facts.find(([term]) => term === 'Modelo')?.[1];
     const catalogCategory = categories.find(([route]) => route === product.categories[0]);
@@ -964,9 +998,10 @@ ${product.story ? `<h3>O desenho da linha</h3><p>${product.story}</p>` : ''}
     const message = `Olá! Vi a seleção de ${c[1].toLowerCase()} no site da Pupila. Gostaria de consultar as opções disponíveis e os preços.`;
     const related = c[0].startsWith('oculos-') ? 'cuidados' : 'atendimento';
     const brands = c[0].startsWith('oculos-') ? brandCarousel : '';
-    const help = c[0] === 'semijoias' ? '' : productHelp(c[0], related);
+    const help = c[0] === 'semijoias' || c[0] === 'oculos-infantis' ? '' : productHelp(c[0], related);
     const title = c[0] === 'relogios' ? 'Relógios Orient, Lince e X-Games em Joinville | Ótica Pupila' : c[0] === 'semijoias' ? 'Semijoias em Joinville | Ótica Pupila' : `${c[1]} | Ótica Pupila`;
-    pages[`${c[0]}/index.html`] = { title, content: catalog(c, message) + help + brands, message };
+    const content = c[0] === 'oculos-infantis' ? childCatalog() : catalog(c, message) + help + brands;
+    pages[`${c[0]}/index.html`] = { title: c[0] === 'oculos-infantis' ? 'Óculos infantis em Joinville | Ótica Pupila' : title, content, message };
   });
   window.PUPILA_CHROME = { header, footer, chat, productHelp };
   window.PUPILA_PAGES = Object.fromEntries(Object.entries(pages).map(([route, page]) => [route, {

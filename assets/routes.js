@@ -27,6 +27,7 @@ window.PUPILA_ROUTES = {
   "oculos-de-sol/oakley-verde-escuro/index.html": "oculos-de-sol/oakley-verde-escuro/",
   "oculos-de-grau/index.html": "oculos-de-grau/",
   "oculos-de-sol/index.html": "oculos-de-sol/",
+  "oculos-infantis/index.html": "oculos-infantis/",
   "relogios/index.html": "relogios/",
   "semijoias/index.html": "semijoias/",
   "lentes/index.html": "lentes/",
