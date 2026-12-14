@@ -31,6 +31,7 @@ const descriptions = {
   'privacidade/index.html': 'Conheça as informações de privacidade da Ótica Pupila: funcionamento do site, mapas, atendimento pelo WhatsApp e canal para solicitações sobre seus dados.',
   'oculos-de-grau/index.html': 'Conheça a seleção de óculos de grau da Ótica Pupila em Joinville. Consulte armações, lentes e disponibilidade com nossa equipe.',
   'oculos-de-sol/index.html': 'Explore a seleção de óculos de sol da Ótica Pupila em Joinville. Filtre por marca e público e consulte a disponibilidade.',
+  'oculos-infantis/index.html': 'Conheça opções de óculos infantis da Ótica Pupila em Joinville. Consulte modelos, cores e disponibilidade com nossa equipe.',
   'relogios/index.html': 'Explore relógios Orient, Lince e X-Games na Ótica Pupila, em Joinville. Veja os detalhes de cada peça e consulte preço e disponibilidade com a loja.',
   'semijoias/index.html': 'Berloques, pulseiras, correntes, colares, brincos, prata, pedras naturais e ouro sob encomenda na Ótica Pupila em Joinville.',
   'ray-ban-meta/index.html': 'Conheça o Ray-Ban Meta Wayfarer Gen 3 RW4011 601SSB na Ótica Pupila em Joinville. Veja os seis ângulos e consulte detalhes com a loja.',
