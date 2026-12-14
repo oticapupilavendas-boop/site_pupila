@@ -93,6 +93,11 @@ const faqGroups = {
     ['Lente polarizada e proteção UV são a mesma coisa?', 'A polarização reduz o brilho refletido em superfícies como água e asfalto. A proteção UV é uma característica separada que deve ser conferida na lente escolhida.'],
     ['Posso fazer um óculos de sol com grau?', 'Depende da prescrição e da armação. Traga sua receita para a equipe conferir quais modelos e opções de lentes podem ser combinados.']
   ] },
+  'oculos-infantis': { title: 'Óculos infantis', questions: [
+    ['Como escolher uma armação infantil?', 'Traga a criança e a receita médica, quando for um óculos de grau. A equipe ajuda a comparar tamanho, ajuste no rosto, conforto e opções compatíveis com as lentes prescritas.'],
+    ['Uma armação flexível pode ser ajustada?', 'O ajuste depende do modelo e do material. Experimente a peça na loja para a equipe conferir a posição da armação e orientar os cuidados de uso.'],
+    ['Como saber se o óculos solar infantil tem proteção UV?', 'Confira a indicação de proteção UVA e UVB do fabricante para o modelo escolhido. A cor escura da lente, sozinha, não comprova proteção.']
+  ] },
   cuidados: { title: 'Cuidados com os óculos', questions: [
     ['Como limpar as lentes dos meus óculos?', 'Enxágue para retirar partículas, use um produto indicado para suas lentes ou uma pequena quantidade de detergente neutro, enxágue e seque com uma microfibra limpa. Evite água quente e siga as orientações do fabricante.'],
     ['Posso limpar os óculos na roupa?', 'Evite. O tecido e a poeira podem riscar as lentes. Prefira uma microfibra própria e limpa, retirando a sujeira antes de esfregar.'],
@@ -145,7 +150,7 @@ const faqItems = questions => questions.map(([question, answer]) => `<details>
 <div class="faq-answer"><p>${answer}</p></div>
 </details>`).join('\n');
 const [cleaning, clothing, storage] = faqGroups.cuidados.questions;
-const homeQuestions = [cleaning, clothing, faqGroups['oculos-de-sol'].questions[0], storage, faqGroups['oculos-de-grau'].questions[2]];
+const homeQuestions = [cleaning, clothing, faqGroups['oculos-de-sol'].questions[0], ['Quais convênios a Ótica Pupila atende?', 'Atendemos associados do STIMEJ (metalúrgicos), SETRACAJO (transporte de cargas), Sindicato dos Condutores de Veículos e SITICOM. Consulte a equipe sobre as condições de cada convênio.'], faqGroups['oculos-de-grau'].questions[2]];
 
 const faq = `<section class="section faq-section">
 <div class="wrap faq-layout">
@@ -367,6 +372,7 @@ ${faqTopics.map(topic => `<section class="faq-group" aria-labelledby="${topic.id
     chevron: 'm8 10 4 4 4-4',
     menu: 'M4 7h16M4 12h16M4 17h16',
     glasses: 'M2 13a4 4 0 1 0 8 0 4 4 0 0 0-8 0ZM14 13a4 4 0 1 0 8 0 4 4 0 0 0-8 0ZM10 12c1-1 3-1 4 0M2 12l2-7h3M22 12l-2-7h-3',
+    lollipop: 'M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 12v10M9 5c2-1 4 0 5 2M9 8c1 1 3 2 5 1',
     sun: 'M7 12a5 5 0 1 0 10 0 5 5 0 0 0-10 0ZM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5',
     watch: 'M7 7 8 1h8l1 6M7 17l1 6h8l1-6M5 12a7 7 0 1 0 14 0 7 7 0 0 0-14 0ZM12 8v4l3 2',
     gem: 'M3 7l4-5h10l4 5-9 15L3 7ZM3 7h18M7 2l5 20 5-20',
@@ -393,7 +399,7 @@ ${link(parent[0], parent[1])}<span aria-hidden="true">/</span>` : ''}
   const categories = [
     ['oculos-de-grau', 'Óculos de grau', 'Conforto para ver. Liberdade para ser.', 'glasses'],
     ['oculos-de-sol', 'Óculos de sol', 'Seu estilo sob uma nova luz.', 'sun'],
-    ['oculos-infantis', 'Óculos infantis', 'Conforto para acompanhar cada descoberta.', 'glasses'],
+    ['oculos-infantis', 'Óculos infantis', 'Conforto para acompanhar cada descoberta.', 'lollipop'],
     ['relogios', 'Relógios', 'O seu tempo merece um detalhe a mais.', 'watch'],
     ['semijoias', 'Semijoias', 'Pequenos detalhes. Grandes significados.', 'gem'],
     ['lentes', 'Lentes para óculos', 'Tecnologia e cuidado para cada olhar.', 'lens']
@@ -480,7 +486,7 @@ ${autoplay ? `<button class="motion-control" type="button" data-motion-toggle ar
         <details class="nav-group nav-products">
 <summary>Produtos ${icon('chevron')}</summary>
 <div class="submenu">
-<div class="submenu-group" role="group" aria-labelledby="submenu-oculos-title"><span id="submenu-oculos-title" class="submenu-heading">Óculos</span>${categories.filter(([route]) => route.startsWith('oculos-')).map(([route, name]) => link(route, name)).join('')}</div>
+<div class="submenu-group" role="group" aria-labelledby="submenu-oculos-title"><span id="submenu-oculos-title" class="submenu-heading">Óculos</span>${categories.filter(([route]) => route.startsWith('oculos-')).map(([route, name]) => link(route, name)).join('')}<a href="#/oculos-meta/index.html">Meta</a></div>
 <div class="submenu-group" role="group" aria-labelledby="submenu-outros-title"><span id="submenu-outros-title" class="submenu-heading">Outros produtos</span>${categories.filter(([route]) => !route.startsWith('oculos-')).map(([route, name]) => link(route, name)).join('')}${link('lentes/contato', 'Lentes de contato')}</div>
 </div>
 </details>
@@ -523,8 +529,8 @@ ${autoplay ? `<button class="motion-control" type="button" data-motion-toggle ar
 <a href="tel:+554734223223">(47) 3422-3223</a>
 <a class="text-link" href="${mapsDirections}">Como chegar ${icon('arrow')}</a>
 <div class="footer-social" aria-label="Redes sociais">
-<a href="https://www.instagram.com/oticapupilajoinville" aria-label="Instagram da Ótica Pupila">Instagram</a>
-<a href="https://www.facebook.com/oticapupilajoinville" aria-label="Facebook da Ótica Pupila">Facebook</a>
+<a href="https://www.instagram.com/oticapupilajoinville" aria-label="Instagram da Ótica Pupila"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+<a href="https://www.facebook.com/oticapupilajoinville" aria-label="Facebook da Ótica Pupila"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.25.2 2.25.2v2.47H15.2c-1.25 0-1.64.77-1.64 1.56V12h2.79l-.45 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
 </div>
 </div>
     </div>
@@ -735,18 +741,32 @@ ${link('lentes/essilor', `Conheça as lentes Essilor e Varilux ${icon('arrow')}`
       image: views[0].image, imageAlt: views[0].alt, views, width: 960, height: 640
     };
   });
-  const products = [{
+  const childProducts = [
+    ['steiner-rosa', 'Steiner rosa', 'Armação de grau', 'Armação infantil rosa de borracha flexível, pensada para acompanhar os movimentos e as descobertas do dia a dia com conforto.', ['grau-rosa-detalhe', 'grau-rosa', 'grau-rosa-estudio']],
+    ['ray-ban-solar', 'Ray-Ban', 'Óculos de sol', 'Óculos de sol infantil com armação preta e lentes azuis.', ['solar-rayban', 'solar-rayban-2', 'solar-rayban-3']],
+    ['steiner-lilas', 'Steiner lilás', 'Óculos de sol', 'Óculos de sol infantil redondo em tom lilás.', ['solar-lilas-frente', 'solar-lilas', 'solar-lilas-perfil']],
+    ['clip-on-infantil', 'Steiner clip-on', 'Armação com clip-on', 'Armação infantil Steiner com clip solar removível.', ['clip-on-2', 'clip-on', 'clip-on-3']]
+  ].map(([slug, brand, label, description, images]) => ({
+    slug, route: `oculos-infantis/${slug}`, brand, label: label.toUpperCase(), description,
+    categories: ['oculos-infantis'], audiences: ['infantil'], width: 1024, height: 1024,
+    image: `assets/infantis/${images[0]}.webp`, imageAlt: `${label} ${brand}, vista principal`,
+    views: images.map((image, index) => ({ image: `assets/infantis/${image}.webp`, label: ['Frente', 'Três quartos', 'Lateral'][index], alt: `${label} ${brand}, ${['vista frontal', 'vista em três quartos', 'vista lateral'][index]}` })),
+    facts: [['Tipo', label], ['Disponibilidade', 'Consulte a loja']],
+    identificationPending: true
+  }));
+  const wayfarerProduct = {
     slug: 'ray-ban-meta',
     route: 'ray-ban-meta',
     brand: 'Ray-Ban',
+    modelDetail: 'Wayfarer Gen 3',
     categories: ['oculos-de-grau'],
     audiences: ['feminino', 'masculino'],
     label: 'ÓCULOS INTELIGENTES',
     image: metaViews[0].image,
     imageAlt: metaViews[0].alt,
     views: metaViews,
-    width: 720,
-    height: 386,
+    width: 1600,
+    height: 800,
     eyebrow: 'O CLÁSSICO, EM UMA NOVA PERSPECTIVA',
     description: 'O design icônico do Wayfarer com tecnologia para acompanhar sua rotina. Capture fotos com a câmera de 12 MP e grave vídeos em 3K sem usar as mãos. Ouça músicas e podcasts, faça chamadas com áudio aberto e consulte os recursos de IA para seu país e idioma.',
     facts: [
@@ -757,7 +777,35 @@ ${link('lentes/essilor', `Conheça as lentes Essilor e Varilux ${icon('arrow')}`
       ['Autonomia', 'Até 9 horas de uso por carga']
     ],
     support: 'Recursos de IA variam conforme país, idioma e atualizações. A autonomia varia com o uso.'
-  }, ...catalogProducts];
+  };
+  const metaCatalog = window.PUPILA_META_CATALOG || [];
+  wayfarerProduct.metaModel = metaCatalog.find(model => /wayfarer/i.test(model.name)) || null;
+  wayfarerProduct.variants = wayfarerProduct.metaModel?.variants || [];
+  const metaAngles = [
+    ['qt', 'Três quartos', 'vista de três quartos'],
+    ['fr', 'Frente', 'vista frontal'],
+    ['lt', 'Lateral', 'vista lateral'],
+    ['cfr', 'Interior', 'vista interna da frente'],
+    ['bk', 'Traseira', 'vista traseira'],
+    ['detail', 'Detalhe', 'detalhe da armação']
+  ];
+  const metaModelProducts = metaCatalog.filter(model => !/wayfarer/i.test(model.name)).map(model => ({
+    slug: `meta-${model.slug}`,
+    route: `oculos-meta/${model.slug}`,
+    brand: 'Ray-Ban Meta', modelDetail: model.name, metaModel: model,
+    categories: ['oculos-de-grau'], audiences: ['feminino', 'masculino'],
+    label: 'ÓCULOS INTELIGENTES', description: model.description,
+    image: model.image || '', imageAlt: model.imageAlt || `Ray-Ban Meta ${model.name}`,
+    width: model.width || 720, height: model.height || 386,
+    views: model.views || metaAngles.map(([angle, label, view]) => ({
+      image: `assets/meta/${model.slug.replace('-optics', '')}-${angle}.webp`,
+      alt: `Ray-Ban Meta ${model.name}, ${view}`, label
+    })),
+    facts: model.facts,
+    variants: model.variants,
+    support: 'Recursos de IA variam conforme país, idioma e atualizações. A autonomia varia com o uso.'
+  }));
+  const products = [wayfarerProduct, ...catalogProducts, ...childProducts];
   window.PUPILA_META_VIEWS = metaViews;
   window.PUPILA_DATA.products = products;
 
@@ -888,6 +936,21 @@ ${jewelryItems.map(([number, name, description]) => `<li><span class="jewelry-nu
 </div>
 </section>`;
 
+  function metaCatalogPage(message) {
+    return `${crumb('Óculos Meta')}<section class="page-intro eyewear-intro wrap">
+<div>
+<p class="eyebrow">RAY-BAN META · NOSSA SELEÇÃO</p>
+<h1>Óculos Meta, modelo a modelo.<span class="heading-location">Sua ótica em Joinville</span></h1>
+<p class="lede">Conheça os modelos Ray-Ban Meta e consulte disponibilidade com a equipe da Pupila.</p>
+</div>
+<figure class="eyewear-photo-space meta-intro-photo"><img src="assets/logo-meta.png" width="3840" height="774" alt="Meta" fetchpriority="high" decoding="async"></figure>
+</section>
+<section class="wrap catalog-section catalog-listing meta-catalog-section" aria-labelledby="meta-catalog-title"><div class="catalog-heading"><div><p class="eyebrow">MODELOS EM DESTAQUE</p><h2 id="meta-catalog-title">Encontre seu estilo.</h2></div><p>Consulte preço e disponibilidade com a equipe da loja.</p></div>
+<div class="catalog-grid meta-catalog-grid">${metaCatalog.map(model => {
+      const route = /wayfarer/i.test(model.name) ? 'ray-ban-meta' : `oculos-meta/${model.slug}`;
+      return `<a class="catalog-card meta-catalog-card" href="#/${route}/index.html">${model.image ? `<figure><img src="${model.image}" width="${model.width || 720}" height="${model.height || 386}" alt="${model.imageAlt || `Ray-Ban Meta ${model.name}`}" loading="lazy" decoding="async"></figure>` : '<div class="meta-catalog-image-placeholder" aria-hidden="true">Ray-Ban Meta</div>'}<div class="catalog-card-copy meta-catalog-card-copy"><p class="eyebrow">RAY-BAN META</p><h3>${model.name}</h3><p>${model.description.split('. ')[0]}.</p><span class="text-link">Ver detalhes ${icon('diagonal')}</span></div></a>`;
+    }).join('')}</div><div class="button-row catalog-contact">${chat('Consultar os modelos Meta', message)}</div></section>`;
+  }
   function catalog(category, message) {
     const [route, name, description, symbol] = category;
     const availableProducts = products.filter(product => product.categories.includes(route));
@@ -920,52 +983,55 @@ ${availableProducts.length ? `<div class="catalog-grid">${availableProducts.map(
   }
   function childCatalog() {
     const miraflex = products.find(product => product.slug === 'miraflex-cinza-azul');
-    const consult = message => chat('Consultar pelo WhatsApp', message);
-    return `${crumb('Óculos infantis')}<section class="page-intro wrap">
-<p class="eyebrow">NOSSA SELEÇÃO</p>
-<h1>Óculos infantis, do seu jeito.<span class="heading-location">Sua ótica em Joinville</span></h1>
-<p class="lede">Opções para acompanhar cada descoberta. Consulte a equipe sobre modelos, cores e disponibilidade.</p>
+    const styles = [
+      ['Grau', 'Steiner rosa', 'Borracha flexível para acompanhar cada descoberta.', 'grau-rosa-detalhe.webp', 'Armação infantil rosa Steiner em vista frontal', 'oculos-infantis/steiner-rosa'],
+      ['Solar', 'Ray-Ban', 'Cor e estilo para os passeios.', 'solar-rayban-capa.webp', 'Óculos de sol infantil Ray-Ban', 'oculos-infantis/ray-ban-solar'],
+      ['Solar', 'Steiner lilás', 'Um toque de cor para os dias de sol.', 'solar-lilas-frente-capa.webp', 'Óculos de sol infantil redondo lilás Steiner', 'oculos-infantis/steiner-lilas'],
+      ['Clip-on', 'Steiner clip-on', 'Uma armação, duas possibilidades.', 'clip-on-2-capa.webp', 'Óculos infantil Steiner com clip-on', 'oculos-infantis/clip-on-infantil']
+    ];
+    if (miraflex) styles.push(['Grau', 'Miraflex', 'Armação flexível para a rotina infantil.', miraflex.image, miraflex.imageAlt, miraflex.route]);
+    return `${crumb('Óculos infantis')}<section class="page-intro eyewear-intro child-intro wrap">
+<div><p class="eyebrow">NOSSA SELEÇÃO · INFANTIL</p><h1>Pequenos olhares, grandes descobertas.<span class="heading-location">Sua ótica em Joinville</span></h1><p class="lede">Armações de grau, solares e clip-on para cada fase. Conheça alguns modelos e escolha com a orientação da nossa equipe.</p><a class="text-link" href="#modelos-infantis">Explorar os modelos ${icon('arrow')}</a></div>
+<figure class="eyewear-photo-space"><img src="assets/infantis/crianca-ray-ban.webp" width="1122" height="1402" alt="Criança usando óculos de sol Ray-Ban com lentes azuis" fetchpriority="high" decoding="async"></figure>
 </section>
-<section class="wrap catalog-section child-eyewear-section" aria-labelledby="child-eyewear-title">
-<div class="catalog-heading"><div><p class="eyebrow">PARA CADA MOMENTO</p><h2 id="child-eyewear-title">Grau, solar e clip-on.</h2></div><p>Escolha uma direção e converse com a equipe sobre as opções infantis.</p></div>
-<div class="categories-grid child-eyewear-formats">
-<article class="category-card"><h3>Grau</h3><p>Armações para receitas infantis, com orientação da equipe.</p><a class="text-link" href="#/oculos-de-grau/index.html">Ver seleção de grau ${icon('diagonal')}</a></article>
-<article class="category-card"><h3>Solar</h3><p>Consulte opções solares infantis com a equipe.</p>${consult('Olá! Gostaria de consultar óculos de sol infantis.')}</article>
-<article class="category-card"><h3>Clip-on</h3><p>Consulte opções infantis com clip-on com a equipe.</p>${consult('Olá! Gostaria de consultar óculos infantis com clip-on.')}</article>
-</div>
-${miraflex ? `<article class="catalog-card child-featured-product"><figure><img src="${miraflex.image}" width="${miraflex.width}" height="${miraflex.height}" alt="${miraflex.imageAlt}" loading="lazy" decoding="async"></figure><div class="catalog-card-copy"><h3>${miraflex.brand}</h3><p>${miraflex.description}</p><a class="text-link" href="#/${miraflex.route}/index.html">Ver ficha de grau ${icon('diagonal')}</a></div></article>` : ''}
-<div class="button-row catalog-contact">${chat('Consultar opções infantis', 'Olá! Gostaria de consultar opções de óculos infantis, modelos e disponibilidade.')}</div>
+<section class="wrap catalog-section catalog-listing child-eyewear-section" id="modelos-infantis" aria-labelledby="child-eyewear-title">
+<div class="catalog-heading"><div><p class="eyebrow">MODELOS EM DESTAQUE</p><h2 id="child-eyewear-title">Para ver o mundo do seu jeito.</h2></div><p>Veja os estilos e consulte tamanhos, cores, preço e disponibilidade na loja.</p></div>
+<div class="catalog-grid child-eyewear-grid">${styles.map(([type, name, description, image, alt, route]) => `<article class="catalog-card child-model" data-catalog-card><figure><img src="${image.startsWith('assets/') ? image : `assets/infantis/${image}`}" width="1024" height="1024" alt="${alt}" loading="lazy" decoding="async"></figure><div class="catalog-card-copy"><p class="eyebrow">${type}</p><h3>${name}</h3><p>${description}</p><a class="text-link" href="#/${route}/index.html">Ver detalhes ${icon('diagonal')}</a></div></article>`).join('')}</div>
+<p class="child-selection-note">As imagens mostram modelos da seleção infantil. Confirme referência, características e disponibilidade com a equipe.</p>
+<div class="button-row catalog-contact">${chat('Conversar sobre óculos infantis', 'Olá! Gostaria de consultar opções de óculos infantis, modelos e disponibilidade.')}</div>
 </section>`;
   }
   function productPage(product, message) {
     const model = product.modelDetail || product.facts.find(([term]) => term === 'Modelo')?.[1];
     const catalogCategory = categories.find(([route]) => route === product.categories[0]);
-    const facts = `<dl class="product-facts">${product.facts.map(([term, detail]) => `<div><dt>${term}</dt><dd>${detail}</dd></div>`).join('')}</dl>`;
+    const facts = product.facts.length ? `<dl class="product-facts">${product.facts.map(([term, detail]) => `<div><dt>${term}</dt><dd>${detail}</dd></div>`).join('')}</dl>` : '';
     const help = product.slug === 'ray-ban-meta' ? productHelp('ray-ban-meta', 'oculos-de-grau') : productHelp(catalogCategory[0], 'cuidados');
-    return `${crumb(product.brand, catalogCategory)}
-    <section class="product-page wrap" aria-labelledby="product-title">
+    return `${crumb(product.metaModel ? `${product.brand} ${product.modelDetail || 'Wayfarer'}` : product.brand, product.metaModel ? ['oculos-meta', 'Óculos Meta'] : catalogCategory)}
+    <section class="product-page${product.metaModel ? ' meta-model-page' : ''} wrap" aria-labelledby="product-title">
 <div class="product-gallery" role="group" data-product-gallery="${product.slug}" aria-label="Galeria de imagens — ${product.brand}">
+${product.views.length ? `
 <div class="product-gallery-main">
 <span class="gallery-label">SELEÇÃO PUPILA</span>
 <img id="product-main-image" src="${product.image}" width="${product.width}" height="${product.height}" alt="${product.imageAlt}" fetchpriority="high" decoding="async">
 <span class="meta-gallery-count" aria-live="polite">01 / ${String(product.views.length).padStart(2, '0')}</span>
 </div>
-<div class="product-gallery-controls" role="group" aria-label="Escolha um ângulo">${product.views.map((view, i) => `<button type="button" class="product-view" data-product-view="${i}" data-view-alt="${view.alt}" aria-pressed="${i === 0}" aria-label="Ver ângulo ${i + 1}: ${view.label}">
+${product.views.length > 1 ? `<div class="product-gallery-controls" role="group" aria-label="Escolha um ângulo">${product.views.map((view, i) => `<button type="button" class="product-view" data-product-view="${i}" data-view-alt="${view.alt}" aria-pressed="${i === 0}" aria-label="Ver ângulo ${i + 1}: ${view.label}">
 <img src="${view.image}" width="${product.width}" height="${product.height}" alt="" loading="lazy" decoding="async">
 <span>${view.label}</span>
-</button>`).join('')}</div>
-<p class="product-gallery-help">Explore os ângulos. Você também pode usar ← e → nos botões.</p>
+</button>`).join('')}</div>` : ''}
+${product.views.length > 1 ? '<p class="product-gallery-help">Explore os ângulos. Você também pode usar ← e → nos botões.</p>' : ''}` : `<div class="product-gallery-main meta-catalog-image-placeholder"><span>${product.brand} ${product.modelDetail}</span><p>Imagem do modelo não disponível.</p></div>`}
 </div>
     <div class="product-page-heading">
 <p class="eyebrow">${product.eyebrow || product.label}</p>
 <h1 id="product-title">${product.brand}${model ? ` ${model}` : ''}<span class="heading-location">Sua ótica em Joinville</span></h1>
 <p>${product.description}</p>
 ${chat('Quero conhecer de perto', message)}<p class="availability-note">Tamanho, preço e disponibilidade sob consulta à loja.</p>
-${link(catalogCategory[0], `Voltar para ${catalogCategory[1].toLowerCase()}`, 'text-link')}
+${link(product.metaModel ? 'oculos-meta' : catalogCategory[0], `Voltar para ${(product.metaModel ? 'Óculos Meta' : catalogCategory[1]).toLowerCase()}`, 'text-link')}
 <section class="product-details" aria-labelledby="product-details-title">
 <h2 id="product-details-title">Ficha do modelo</h2>
 ${product.identificationPending ? `<p class="product-identification-note">${product.catalogUrl ? 'Referência sugerida por comparação visual. Confirme a peça com a loja.' : 'Confirme o nome comercial e a referência desta peça com a loja.'}</p>` : ''}
 ${facts}
+${product.variants?.length ? `<section class="meta-model-variants" aria-labelledby="meta-variants-title"><h3 id="meta-variants-title">Gerações disponíveis</h3><ul>${product.variants.map(variant => `<li class="meta-catalog-variant"><span>${variant.reference}</span>${variant.generation ? ` · <span class="meta-catalog-generation">${variant.generation}</span>` : ''}</li>`).join('')}</ul></section>` : ''}
 ${product.support ? `<p class="product-support-note">${product.support}</p>` : ''}
 ${product.story ? `<h3>O desenho da linha</h3><p>${product.story}</p>` : ''}
 </section></div>
@@ -980,17 +1046,32 @@ ${product.story ? `<h3>O desenho da linha</h3><p>${product.story}</p>` : ''}
       content: visioffice
     }
   };
+  pages['oculos-meta/index.html'] = {
+    title: 'Óculos Ray-Ban Meta em Joinville | Ótica Pupila',
+    description: 'Conheça modelos Ray-Ban Meta na Ótica Pupila em Joinville. Veja detalhes e consulte disponibilidade com a equipe.',
+    content: metaCatalogPage('Olá! Gostaria de consultar os modelos Ray-Ban Meta e a disponibilidade.'),
+    message: 'Olá! Gostaria de consultar os modelos Ray-Ban Meta e a disponibilidade.'
+  };
   products.forEach(product => {
-    const prescription = product.categories[0] === 'oculos-de-grau';
-    const type = prescription ? 'Armação de grau' : 'Óculos de sol';
+    const prescription = product.categories[0] === 'oculos-de-grau' || (product.categories[0] === 'oculos-infantis' && product.label !== 'ÓCULOS DE SOL');
+    const type = product.categories[0] === 'oculos-infantis' ? 'Óculos infantis' : prescription ? 'Armação de grau' : 'Óculos de sol';
     const model = product.modelDetail ? `${product.brand} ${product.modelDetail}` : product.brand;
-    const isMeta = product.slug === 'ray-ban-meta';
-    const title = isMeta ? 'Ray-Ban Meta Wayfarer Gen 3' : `${type} ${model}`;
+    const isMeta = Boolean(product.metaModel);
+    const title = product.slug === 'ray-ban-meta' ? 'Ray-Ban Meta Wayfarer Gen 3' : isMeta ? `Ray-Ban Meta ${product.modelDetail}` : `${type} ${model}`;
     const item = isMeta ? `o ${title}` : `${prescription ? 'a' : 'os'} ${type.toLowerCase()} ${model}`;
     const message = `Olá! Vi ${item} no site da Pupila. Qual o preço e a disponibilidade?`;
     pages[`${product.route}/index.html`] = {
       title: `${title} | Ótica Pupila`,
       description: `${product.description} Ótica Pupila em Joinville.`,
+      content: productPage(product, message), message
+    };
+  });
+  metaModelProducts.forEach(product => {
+    const title = `Ray-Ban Meta ${product.modelDetail}`;
+    const message = `Olá! Vi ${title} no site da Pupila. Qual o preço e a disponibilidade?`;
+    pages[`${product.route}/index.html`] = {
+      title: `${title} | Ótica Pupila`,
+      description: `Ray-Ban Meta ${product.modelDetail} na Ótica Pupila em Joinville. Consulte referências e disponibilidade com a equipe.`,
       content: productPage(product, message), message
     };
   });
