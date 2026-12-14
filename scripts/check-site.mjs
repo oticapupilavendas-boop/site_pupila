@@ -10,21 +10,49 @@ const assert = (condition, message) => { if (!condition) failures.push(message);
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]));
 const context = { window: {} };
 vm.createContext(context);
-for (const file of ['assets/catalog-products.js', 'assets/pages.js', 'assets/lens-pages.js', 'assets/routes.js']) vm.runInContext(read(file), context, { filename: file, timeout: 1000 });
+for (const file of ['assets/catalog-products.js', 'assets/meta-catalog-data.js', 'assets/pages.js', 'assets/lens-pages.js', 'assets/routes.js']) vm.runInContext(read(file), context, { filename: file, timeout: 1000 });
 new vm.Script(read('assets/app.js'));
 const pages = context.window.PUPILA_PAGES;
 const products = context.window.PUPILA_DATA.products;
+const metaCatalog = context.window.PUPILA_META_CATALOG;
 const config = JSON.parse(read('site-config.json'));
 const siteBasePath = config.siteUrl ? new URL(config.siteUrl).pathname.replace(/\/$/, '') : '';
-assert(Object.keys(pages).length === 35, 'quantidade inesperada de páginas');
-assert(products.length === 18 && new Set(products.map(product => product.brand)).size === products.length, 'o catálogo deve ter uma armação por marca no site inteiro');
+assert(Object.keys(pages).length === 40 + metaCatalog.filter(model => !/wayfarer/i.test(model.name)).length, 'quantidade inesperada de páginas');
+const adultProducts = products.filter(product => !product.categories.includes('oculos-infantis'));
+assert(adultProducts.length === 18 && new Set(adultProducts.map(product => product.brand)).size === adultProducts.length, 'o catálogo adulto deve ter uma armação por marca');
 assert(['marcas/index.html', 'marcas/modelo/index.html'].every(route => !fs.existsSync(path.join(root, route)) && !Object.hasOwn(context.window.PUPILA_ROUTES, route)), 'página de marcas ainda presente');
 const productRoutes = new Set([
   'oculos-de-grau/index.html', 'oculos-de-sol/index.html', 'relogios/index.html',
   ...Object.keys(pages).filter(route => route.startsWith('lentes/')),
-  ...products.map(product => `${product.route}/index.html`)
+  ...products.map(product => `${product.route}/index.html`),
+  ...Object.keys(pages).filter(route => route.startsWith('oculos-meta/') && route !== 'oculos-meta/index.html')
 ]);
 assert(context.window.PUPILA_META_VIEWS.length === 6, 'a galeria deve oferecer seis ângulos');
+assert(metaCatalog.length === 9 && new Set(metaCatalog.map(model => model.slug)).size === metaCatalog.length, 'o catálogo Meta deve apresentar nove modelos únicos');
+const metaListing = read('oculos-meta/index.html');
+assert((metaListing.match(/class="catalog-card meta-catalog-card"/g) || []).length === metaCatalog.length, 'catálogo Meta deve ter um cartão por modelo');
+assert(!/generation|geração/i.test(metaListing), 'o catálogo Meta não deve exibir gerações');
+for (const model of metaCatalog) {
+  const route = /wayfarer/i.test(model.name) ? 'ray-ban-meta/index.html' : `oculos-meta/${model.slug}/index.html`;
+  const source = read(route);
+  assert(Object.hasOwn(pages, route) && source.includes(model.name), `${route}: página individual ausente`);
+  assert(source.includes('<h3 id="meta-variants-title">Gerações disponíveis</h3>'), `${route}: título das gerações ausente`);
+  assert((source.match(/<dt>/g) || []).length === 5, `${route}: ficha Meta deve ter cinco dados do modelo`);
+  if (['clubmaster', 'burbank'].includes(model.slug)) assert(source.includes('<dd>Sem câmera · linha Meta Audio</dd>'), `${route}: linha Meta Audio não deve prometer câmera`);
+  assert(model.image.endsWith('.webp') && model.width >= 1400 && model.height >= 650, `${route}: imagem principal Meta deve ser WebP de alta resolução`);
+  const gallery = source.match(/<div class="product-gallery-controls"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
+  const views = [...gallery.matchAll(/<img src="([^"]+)"/g)].map(([, image]) => image);
+  assert(views.length === 6 && new Set(views).size === 6, `${route}: galeria Meta deve ter seis ângulos distintos`);
+  for (const image of views) {
+    assert(image.endsWith('.webp'), `${route}: ângulo Meta fora do formato WebP`);
+    const imagePath = path.resolve(root, path.dirname(route), image);
+    assert(fs.existsSync(imagePath) && fs.statSync(imagePath).size > 10000, `${route}: foto Meta ausente ou pequena demais`);
+  }
+  for (const variant of model.variants) {
+    assert(source.includes(variant.reference), `${route}: referência confirmada ausente`);
+    assert(Boolean(variant.generation) === source.includes(variant.generation || '__no_generation__'), `${route}: geração divergente`);
+  }
+}
 let imageCount = 0;
 const titles = new Set();
 const descriptions = new Set();
@@ -142,7 +170,7 @@ assert(home.includes('home-select-section'), 'destaque Select ausente na home');
 assert(home.includes('id="avaliacoes" data-carousel data-carousel-autoplay') && home.includes('faq-list'), 'carrossel de avaliações ou FAQ ausente na home');
 assert(home.includes('class="location-map"') && home.includes('Seleção do Google'), 'mapa ou fonte das avaliações ausente na home');
 assert(home.indexOf('class="faq-list"') < home.indexOf('id="marcas-de-oculos"') && home.indexOf('id="marcas-de-oculos"') < home.indexOf('class="location-map"'), 'faixa de marcas fora da posição na home');
-const eyewearRoutes = new Set(['index.html', 'oculos-de-grau/index.html', 'oculos-de-sol/index.html', ...products.map(product => `${product.route}/index.html`)]);
+const eyewearRoutes = new Set(['index.html', 'oculos-de-grau/index.html', 'oculos-de-sol/index.html', ...products.map(product => `${product.route}/index.html`), ...metaCatalog.map(model => `oculos-meta/${model.slug}/index.html`)]);
 for (const route of Object.keys(pages)) {
   const logos = [...read(route).matchAll(/<img src="[^"]*assets\/marcas\/([^"]+)"/g)].map(([, file]) => file);
   assert(logos.length === (eyewearRoutes.has(route) ? 20 : 0) && logos.length === new Set(logos).size, `${route}: seleção de logos inesperada`);
@@ -170,7 +198,7 @@ for (const file of fs.readdirSync(path.join(root, 'assets/relogios'))) {
 }
 const faqPage = read('perguntas-frequentes/index.html').split('class="wrap faq-full"')[1].split('</main>')[0];
 const faqQuestions = [...faqPage.matchAll(/<summary>([^<]+)/g)].map(([, question]) => question);
-assert(faqQuestions.length === 30 && new Set(faqQuestions).size === 30, 'o FAQ deve reunir exatamente 30 perguntas diferentes');
+assert(faqQuestions.length === 33 && new Set(faqQuestions).size === 33, 'o FAQ deve reunir exatamente 33 perguntas diferentes');
 for (const route of productRoutes) {
   const source = read(route);
   const reviewSection = source.split('id="produto-avaliacoes"')[1].split('</section>')[0];

@@ -17,7 +17,7 @@ if (config.siteUrl) {
 if (publish && (!siteUrl || !privacyReady)) throw new Error('Publicação pendente: preencha domínio e todos os dados de privacidade em site-config.json após confirmação da loja.');
 const context = { window: {} };
 vm.createContext(context);
-for (const file of ['assets/catalog-products.js', 'assets/pages.js', 'assets/lens-pages.js']) {
+for (const file of ['assets/catalog-products.js', 'assets/meta-catalog-data.js', 'assets/pages.js', 'assets/lens-pages.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file, timeout: 1000 });
 }
 const pages = context.window.PUPILA_PAGES;
@@ -32,6 +32,7 @@ const descriptions = {
   'oculos-de-grau/index.html': 'Conheça a seleção de óculos de grau da Ótica Pupila em Joinville. Consulte armações, lentes e disponibilidade com nossa equipe.',
   'oculos-de-sol/index.html': 'Explore a seleção de óculos de sol da Ótica Pupila em Joinville. Filtre por marca e público e consulte a disponibilidade.',
   'oculos-infantis/index.html': 'Conheça opções de óculos infantis da Ótica Pupila em Joinville. Consulte modelos, cores e disponibilidade com nossa equipe.',
+  'oculos-meta/index.html': 'Conheça modelos Ray-Ban Meta na Ótica Pupila em Joinville. Veja detalhes e consulte disponibilidade com a equipe.',
   'relogios/index.html': 'Explore relógios Orient, Lince e X-Games na Ótica Pupila, em Joinville. Veja os detalhes de cada peça e consulte preço e disponibilidade com a loja.',
   'semijoias/index.html': 'Berloques, pulseiras, correntes, colares, brincos, prata, pedras naturais e ouro sob encomenda na Ótica Pupila em Joinville.',
   'ray-ban-meta/index.html': 'Conheça o Ray-Ban Meta Wayfarer Gen 3 RW4011 601SSB na Ótica Pupila em Joinville. Veja os seis ângulos e consulte detalhes com a loja.',
@@ -165,6 +166,6 @@ if (publish) {
     fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true });
     fs.copyFileSync(path.join(root, file), path.join(dist, file));
   }
-  fs.cpSync(path.join(root, 'assets'), path.join(dist, 'assets'), { recursive: true, filter: file => !['catalog-products.js', 'pages.js', 'lens-pages.js', 'logo-meta.png', 'essilor-select-2026.jpeg'].includes(path.basename(file)) && !file.endsWith('.avif') });
+  fs.cpSync(path.join(root, 'assets'), path.join(dist, 'assets'), { recursive: true, filter: file => !['catalog-products.js', 'meta-catalog-data.js', 'pages.js', 'lens-pages.js', 'logo-meta.png', 'essilor-select-2026.jpeg'].includes(path.basename(file)) && !file.endsWith('.avif') });
 }
 console.log(`✓ ${Object.keys(pages).length} páginas estáticas ${check ? 'verificadas' : 'geradas'}${siteUrl ? ', SEO com domínio configurado' : '; domínio e política final pendentes'}`);

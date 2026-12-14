@@ -23,8 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = root.querySelector('.menu-toggle');
   const catalog = root.querySelector('[data-catalog]');
   const brandMenu = root.querySelector('[data-catalog-brand]');
+  const revealCards = [...root.querySelectorAll('.catalog-card, .watch-card, .lens-family, .lens-brand-card, .jewelry-list li')];
   const pendingCards = new Map();
-  const observeCatalog = catalog && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const observeCatalog = revealCards.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cardObserver = observeCatalog ? new IntersectionObserver(entries => {
     entries.forEach(({ target, isIntersecting }) => {
       if (isIntersecting) revealCatalogGroup(target);
@@ -62,9 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
     cardObserver.disconnect();
     cardObserver.takeRecords();
     pendingCards.clear();
-    const cards = [...catalog.querySelectorAll('[data-catalog-card]')];
-    cards.forEach(card => card.classList.remove('catalog-pending', 'catalog-entering'));
-    const visible = cards.filter(card => !card.hidden);
+    revealCards.forEach(card => card.classList.remove('catalog-pending', 'catalog-entering'));
+    const visible = revealCards.filter(card => !card.hidden);
     for (let start = 0; start < visible.length; start += 3) {
       const group = visible.slice(start, start + 3);
       group.forEach((card, index) => {
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     prepareCatalogEntrance();
   }
   prepareCatalogEntrance();
-  catalog?.addEventListener('focusin', event => revealCatalogGroup(event.target.closest('[data-catalog-card]')));
+  root.addEventListener('focusin', event => revealCatalogGroup(event.target.closest('.catalog-card, .watch-card, .lens-family, .lens-brand-card, .jewelry-list li')));
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
