@@ -31,7 +31,7 @@ Fundação: 1992
 Endereço da loja: Rua Abdon Batista, 59 — Centro, Joinville/SC
 Telefone: (47) 3422-3223
 WhatsApp: +55 47 3422-3223
-Segunda a sexta: 08h30 às 18h
+Segunda a sexta: 08h às 18h30
 Sábado: 08h30 às 12h30 — confirmado pelo proprietário em 04/11/2026
 Domingo: fechado
 Feriados: qual orientação devemos mostrar?

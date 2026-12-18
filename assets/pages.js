@@ -140,7 +140,7 @@ const faqGroups = {
   atendimento: { title: 'Atendimento na Pupila', questions: [
     ['Posso comprar pelo site?', 'O site apresenta a seleção da Ótica Pupila. Para consultar disponibilidade, valores e formas de compra, fale com a equipe pelo WhatsApp ou visite a loja.'],
     ['Posso experimentar os produtos antes de comprar?', 'Consulte a disponibilidade da peça que você quer experimentar e passe na loja para comparar opções com a equipe.'],
-    ['Onde fica a loja e quais são os horários?', 'Estamos na Rua Abdon Batista, 59, Centro, Joinville/SC. Atendemos de segunda a sexta, das 08h30 às 18h, e aos sábados, das 08h30 às 12h30. Aos domingos, a loja está fechada.']
+    ['Onde fica a loja e quais são os horários?', 'Estamos na Rua Abdon Batista, 59, Centro, Joinville/SC. Atendemos de segunda a sexta, das 08h às 18h30, e aos sábados, das 08h30 às 12h30. Aos domingos, a loja está fechada.']
   ] }
 };
 const faqTopics = Object.entries(faqGroups).map(([key, group]) => ({ ...group, id: `faq-${key.replace('/', '-')}` }));
@@ -176,7 +176,7 @@ const location = `<section class="section wrap location-layout">
 <dl class="hours">
 <div>
 <dt>Segunda a sexta</dt>
-<dd>08h30 às 18h</dd>
+<dd>08h às 18h30</dd>
 </div>
 <div>
 <dt>Sábado</dt>
@@ -272,7 +272,7 @@ const existing = {
 <dl class="hours">
 <div>
 <dt>Segunda a sexta</dt>
-<dd>08h30 às 18h</dd>
+<dd>08h às 18h30</dd>
 </div>
 <div>
 <dt>Sábado</dt>
